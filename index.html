@@ -3,39 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Ophelia LLM</title>
+<title>Research fetcher · Ophelia LLM</title>
 <meta name="description" content="Ophelia LLM: an independently trained small language model research project.">
-<link rel="icon" href="static/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="static/style.css">
+<link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../static/style.css">
 </head>
 <body>
 <header class="top">
-<a class="brand" href="index.html"><img src="static/icon.svg" alt="" width="32" height="32"><span>Ophelia LLM</span></a>
-<nav><a href="index.html" aria-current="page">About</a><a href="roadmap/index.html">Roadmap</a><a href="data/index.html">Data</a><a href="fetcher/index.html">Research fetcher</a></nav>
+<a class="brand" href="../index.html"><img src="../static/icon.svg" alt="" width="32" height="32"><span>Ophelia LLM</span></a>
+<nav><a href="../index.html">About</a><a href="../roadmap/index.html">Roadmap</a><a href="../data/index.html">Data</a><a href="../fetcher/index.html" aria-current="page">Research fetcher</a></nav>
 </header>
 <main>
-<h1>Ophelia LLM</h1>
-<p class="lede">Ophelia is a research project building a small language model from scratch. The model weights, tokenizer and training data pipeline are its own, and every experiment is recorded.</p>
+<h1>ophelia-research-fetch</h1>
+<p class="lede"><code>ophelia-research-fetch</code> is the downloader used by the Ophelia LLM project to collect a small, fixed list of public-domain and openly licensed files for local language-model research. It is not a crawler.</p>
 
-<h2>Genesis models</h2>
-<p>Genesis is Ophelia's independent model family. Each Genesis checkpoint starts from randomly initialized weights and is trained locally on a single consumer GPU, using a tokenizer the project trained itself and a curated corpus with documented source rights.</p>
+<h2>User-Agent</h2>
+<p>Every request identifies itself with a User-Agent of this form:</p>
+<p><code>ophelia-research-fetch/1.1 (https://skelitor64-dot.github.io/Ophelia-LLM/fetcher/)</code></p>
+<p>The version changes when the fetcher's rules change. Version 1.0 was used for the first download stage. Version 1.1 adds the contact address shown above.</p>
+
+<h2>What it does</h2>
+<p>The fetcher runs only for a download stage the project owner has approved in writing. Each approval names the exact files or file counts, a total byte cap and a time window. The fetcher downloads those files once, checks them, and stops. It does not follow links, discover new pages or run on a schedule.</p>
+
+<h2>Limits enforced in code</h2>
 <ul>
-<li><strong>Tokenizer:</strong> Ophelia Tokenizer Genesis 1.0.0, a lossless byte-level vocabulary of 2,898 IDs, learned by the project and bound to its checkpoints.</li>
-<li><strong>Model size:</strong> the current Genesis architecture has about 8.6 million parameters. Larger families (Nano, Micro, Mini and beyond) are research targets, not trained models.</li>
-<li><strong>Training so far:</strong> the Balanced 5M checkpoint was trained on 5 million targets, and a Genesis 10M checkpoint has completed pretraining and evaluation.</li>
+<li><strong>One connection at a time.</strong> Requests are made one after another, never in parallel, with a pause between them.</li>
+<li><strong>HTTPS only, same host only.</strong> Redirects to another host or to plain HTTP are refused. No logins or cookies are used.</li>
+<li><strong>Byte and time caps.</strong> Each stage has a total byte cap, counting failed transfers, and a three-hour window. When an approval lists a file's size, a file whose declared size differs from it by more than 1% is not downloaded.</li>
+<li><strong>Stops when refused.</strong> On HTTP 403 or 429 the fetcher stops requesting from that source and does not retry.</li>
+<li><strong>Logged and verified.</strong> Every request is written to a local ledger with its time, status, size and hashes. Files are checked against published checksums where the site provides them.</li>
+<li><strong>Data only.</strong> Downloaded files are stored as data and never executed.</li>
 </ul>
 
-<h2>Independent weights</h2>
-<p>The project never loads pretrained foundation weights, merges external weights or quietly switches to another model. Tokenizers are trained independently and never import pretrained mappings. Each checkpoint is bound to the exact tokenizer and dataset it was trained with, and its provenance, seeds, configuration and measured results are recorded.</p>
-<p>One early experiment, Ophelia-0.1, fine-tuned an adapter on an existing open model (Qwen3-1.7B). It is kept only as a clearly labeled legacy comparison and is not part of Genesis.</p>
+<h2>Downloads so far</h2>
+<table>
+<thead><tr><th>Stage</th><th>Hosts</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Stage 1, December 2026, version 1.0</td><td>sqlite.org, postgresql.org, everycrsreport.com, gao.gov</td><td>55 requests, 41.3 MiB in total, within a 60 MiB cap. gao.gov answered one request with HTTP 403, and the fetcher made no further gao.gov requests.</td></tr>
+<tr><td>Stage 2, December 2026, version 1.1</td><td>dumps.wikimedia.org</td><td>3 requests, 345.5 MiB in total, within a 360 MiB cap, over a single connection. Two files: the published SHA-1 checksum list and <code>simplewiki-latest-pages-articles.xml.bz2</code>. The article file matched its published SHA-1. The first request stopped on a size check before any data arrived. No file was downloaded twice, and no request was refused.</td></tr>
+</tbody>
+</table>
 
-<h2>Where it stands</h2>
-<div class="note">
-<p><strong>The project is in research.</strong> There is no chat release. Genesis checkpoints can continue text but do not yet answer questions reliably: in recent evaluations they gave no fully correct answers on the project's chat screens. Stable Ophelia Chat, an independently trained assistant, is the goal.</p>
-</div>
-<p>See the <a href="roadmap/index.html">roadmap</a> for the nine phases and their current gates, the <a href="data/index.html">data page</a> for how training text is chosen, and the <a href="fetcher/index.html">research fetcher page</a> for how the project downloads public data.</p>
-
-<h2>Contact</h2>
+<h2>If the fetcher causes a problem</h2>
+<p>If you operate a site and see unwanted traffic from <code>ophelia-research-fetch</code>, you can block it. It stops on HTTP 403 or 429 and will not retry. Please also tell us so we can correct the rules.</p>
 <p>Open an issue at <a href="https://github.com/skelitor64-dot/Ophelia-LLM/issues">https://github.com/skelitor64-dot/Ophelia-LLM/issues</a>.</p>
 
 </main>
