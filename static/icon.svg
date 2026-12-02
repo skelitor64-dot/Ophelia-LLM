@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Ophelia Studio small app icon</title>
+<defs><radialGradient id="tile-color"><stop stop-color="#25192D"/><stop offset=".9" stop-color="#101016"/></radialGradient></defs>
+<rect x="4" y="4" width="248" height="248" rx="54" fill="url(#tile-color)"/>
+<defs>
+    <linearGradient id="ring-color" gradientUnits="userSpaceOnUse" x1="45" y1="128" x2="211" y2="128">
+      <stop stop-color="#E63359"/>
+      <stop offset=".5" stop-color="#B747A8"/>
+      <stop offset="1" stop-color="#8955FF"/>
+    </linearGradient>
+    <linearGradient id="core-color" gradientUnits="userSpaceOnUse" x1="68" y1="128" x2="188" y2="128">
+      <stop stop-color="#E63359"/>
+      <stop offset=".5" stop-color="#B747A8"/>
+      <stop offset="1" stop-color="#8955FF"/>
+    </linearGradient>
+  </defs>
+  <g id="ring" fill="none" stroke="url(#ring-color)" stroke-linecap="round">
+    <path id="segments" stroke-width="13" d="M145.26 46.81 A83 83 0 0 1 209.19 110.74 M209.19 145.26 A83 83 0 0 1 145.26 209.19 M110.74 209.19 A83 83 0 0 1 46.81 145.26 M46.81 110.74 A83 83 0 0 1 110.74 46.81"/>
+  </g>
+  <path id="core" fill="url(#core-color)" d="M128 52 150 117 188 128 150 139 128 204 106 139 68 128 106 117Z"/>
+  <path id="pearl" fill="#F4F0FF" d="M128 112 144 128 128 144 112 128Z"/>
+</svg>
