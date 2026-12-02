@@ -40,7 +40,7 @@
 <thead><tr><th>Stage</th><th>Hosts</th><th>Result</th></tr></thead>
 <tbody>
 <tr><td>Stage 1, December 2026, version 1.0</td><td>sqlite.org, postgresql.org, everycrsreport.com, gao.gov</td><td>55 requests, 41.3 MiB in total, within a 60 MiB cap. gao.gov answered one request with HTTP 403, and the fetcher made no further gao.gov requests.</td></tr>
-<tr><td>Stage 2, planned, version 1.1</td><td>dumps.wikimedia.org</td><td>Not run. If approved: two files only, the published SHA-1 checksum list and <code>simplewiki-latest-pages-articles.xml.bz2</code>, at most 360 MiB, over a single connection, with the article file verified against its published SHA-1.</td></tr>
+<tr><td>Stage 2, December 2026, version 1.1</td><td>dumps.wikimedia.org</td><td>3 requests, 345.5 MiB in total, within a 360 MiB cap, over a single connection. Two files: the published SHA-1 checksum list and <code>simplewiki-latest-pages-articles.xml.bz2</code>. The article file matched its published SHA-1. The first request stopped on a size check before any data arrived. No file was downloaded twice, and no request was refused.</td></tr>
 </tbody>
 </table>
 
