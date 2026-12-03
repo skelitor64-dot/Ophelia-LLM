@@ -19,8 +19,8 @@
 
 <h2>User-Agent</h2>
 <p>Every request identifies itself with a User-Agent of this form:</p>
-<p><code>ophelia-research-fetch/1.1 (https://skelitor64-dot.github.io/Ophelia-LLM/fetcher/)</code></p>
-<p>The version changes when the fetcher's rules change. Version 1.0 was used for the first download stage. Version 1.1 adds the contact address shown above.</p>
+<p><code>ophelia-research-fetch/1.2 (https://skelitor64-dot.github.io/Ophelia-LLM/fetcher/)</code></p>
+<p>The version changes when the fetcher's rules change. Version 1.0 was used for the first download stage. Version 1.1 added the contact address shown above. Version 1.2 handles a stage split into many files, each checked against its own published checksum.</p>
 
 <h2>What it does</h2>
 <p>The fetcher runs only for a download stage the project owner has approved in writing. Each approval names the exact files or file counts, a total byte cap and a time window. The fetcher downloads those files once, checks them, and stops. It does not follow links, discover new pages or run on a schedule.</p>
@@ -29,7 +29,7 @@
 <ul>
 <li><strong>One connection at a time.</strong> Requests are made one after another, never in parallel, with a pause between them.</li>
 <li><strong>HTTPS only, same host only.</strong> Redirects to another host or to plain HTTP are refused. No logins or cookies are used.</li>
-<li><strong>Byte and time caps.</strong> Each stage has a total byte cap, counting failed transfers, and a three-hour window. When an approval lists a file's size, a file whose declared size differs from it by more than 1% is not downloaded.</li>
+<li><strong>Byte and time caps.</strong> Each stage has a total byte cap, counting failed transfers, and a time window set in its approval. When an approval lists a file's size, a file whose declared size differs from it by more than 1% is not downloaded.</li>
 <li><strong>Stops when refused.</strong> On HTTP 403 or 429 the fetcher stops requesting from that source and does not retry.</li>
 <li><strong>Logged and verified.</strong> Every request is written to a local ledger with its time, status, size and hashes. Files are checked against published checksums where the site provides them.</li>
 <li><strong>Data only.</strong> Downloaded files are stored as data and never executed.</li>
@@ -41,6 +41,7 @@
 <tbody>
 <tr><td>Stage 1, December 2026, version 1.0</td><td>sqlite.org, postgresql.org, everycrsreport.com, gao.gov</td><td>55 requests, 41.3 MiB in total, within a 60 MiB cap. gao.gov answered one request with HTTP 403, and the fetcher made no further gao.gov requests.</td></tr>
 <tr><td>Stage 2, December 2026, version 1.1</td><td>dumps.wikimedia.org</td><td>3 requests, 345.5 MiB in total, within a 360 MiB cap, over a single connection. Two files: the published SHA-1 checksum list and <code>simplewiki-latest-pages-articles.xml.bz2</code>. The article file matched its published SHA-1. The first request stopped on a size check before any data arrived. No file was downloaded twice, and no request was refused.</td></tr>
+<tr><td>Stage G2, December 2026, version 1.2</td><td>dumps.wikimedia.org</td><td>72 requests, 24.1 GiB in total (25,899,722,045 bytes), within a 26 GiB cap, over a single connection with files in sequence, in about 89 minutes. Files: the published SHA-1 checksum list of the 1 November 2026 English Wikipedia dump and its 71 article files. All 71 matched their published SHA-1. No transfer failed, no file was downloaded twice, and no request was refused.</td></tr>
 </tbody>
 </table>
 
